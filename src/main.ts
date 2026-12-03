@@ -1,13 +1,17 @@
 import './style.css'
 import { generateQR } from 'modqr'
 
-const canvas = document.querySelector<HTMLCanvasElement>('#pixel-canvas')
-const valueEl = document.querySelector<HTMLParagraphElement>('#qr-value')
-const button = document.querySelector<HTMLButtonElement>('#regenerate')
-
-if (!canvas || !valueEl || !button) {
-  throw new Error('Missing required element')
+function getElement<T extends HTMLElement>(selector: string): T {
+  const el = document.querySelector<T>(selector)
+  if (!el) {
+    throw new Error(`Missing required element: ${selector}`)
+  }
+  return el
 }
+
+const canvas = getElement<HTMLCanvasElement>('#pixel-canvas')
+const valueEl = getElement<HTMLParagraphElement>('#qr-value')
+const button = getElement<HTMLButtonElement>('#regenerate')
 
 function randomPayload(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16))
